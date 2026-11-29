@@ -1,3 +1,5 @@
+// AI attribution: GPT-5.6 Luna was used to generate the boilerplate React hook code
+
 import { useEffect, useState } from 'react';
 import { authToken, isAdminStorage } from '@/lib/auth';
 

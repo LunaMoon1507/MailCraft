@@ -1,3 +1,5 @@
+// AI attribution: GPT-5.6 Luna was used to generate the issueTokens and verifyToken functions
+
 import Router, { type Request, type Response } from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
