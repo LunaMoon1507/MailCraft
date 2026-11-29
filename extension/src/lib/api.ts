@@ -57,24 +57,42 @@ async function makeAuthRequest(url: string, options: RequestInit = {}) {
   return res;
 }
 
-// update as needed, created for testing purposes
+export interface Achievement {
+  id: string;
+  name: string;
+  description: string;
+  icon: string | null;
+  criteriaType: string;
+  criteriaValue: number;
+  unlocked: boolean;
+}
+
+export interface UnlockedAchievement {
+  id: string;
+  name: string;
+  description: string;
+  icon: string | null;
+  criteriaType: string;
+  criteriaValue: number;
+}
+
 export interface ProfileResponse {
-  username: string,
-  equipped_avatar: number,
+  username: string;
+  equipped_avatar: number;
   userStats: {
     level: number;
     xp: number;
     highest_level: number;
     current_streak: number;
     longest_streak: number;
-    last_active_date: Date;
+    last_active_date: string | null;
     best_day_count: number;
-    best_day_date: Date;
-    user_id: bigint;
-    } | null;
+    best_day_date: string | null;
+  } | null;
+  achievements: Achievement[];
 }
 
-export async function getProfile() {
+export async function getProfile(): Promise<ProfileResponse> {
   let res: Response;
   try {
     res = await makeAuthRequest(`${API_URL}/api/profile`, {
@@ -108,6 +126,7 @@ export interface AwardPointsResponse {
   currentStreak: number;
   longestStreak: number;
   updatedStreak: boolean;
+  unlockedAchievements: UnlockedAchievement[];
 }
 
 // Logs a cleanup action for the logged-in user and returns their updated points.

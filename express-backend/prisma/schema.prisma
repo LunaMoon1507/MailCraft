@@ -15,6 +15,7 @@ model achievement {
   icon           String
   criteria_type  String
   criteria_value String
+  userAchievements UserAchievement[]
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
@@ -43,6 +44,7 @@ model users {
   friendOf        Friendship[]   @relation("Friendship_friend")
   friendships     Friendship[]   @relation("Friendship_user")
   pointHistory    PointHistory[]
+  userAchievements UserAchievement[]
   userStats       userStats?
 }
 
@@ -67,4 +69,17 @@ model Friendship {
 
   @@id([user_id, friend_id])
   @@index([friend_id])
+}
+
+
+model UserAchievement {
+  user_id        BigInt
+  achievement_id BigInt
+  unlocked_at    DateTime @default(now()) @db.Timestamp(6)
+
+  user        users       @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  achievement achievement @relation(fields: [achievement_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, achievement_id])
+  @@index([achievement_id])
 }

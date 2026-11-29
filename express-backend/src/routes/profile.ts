@@ -37,12 +37,51 @@ profileRouter.get("/", async (_req, res) => {
             })
         }
 
+        // Fetch the user's profile.
         const user = await prisma.users.findUniqueOrThrow({
-            select: {username: true, equipped_avatar: true, userStats: true}, where: {username: token.username}});
-        res.json(user);
-    }
-    catch (error) {
+            select: {
+                username: true,
+                equipped_avatar: true,
+                userStats: true,
+            },
+            where: {
+                username: token.username,
+            },
+        });
+
+        // Fetch unlocked achievements and all achievement definitions.
+        const [unlockedRows, definitions] = await Promise.all([
+            prisma.userAchievement.findMany({
+                where: {
+                    user_id: BigInt(token.sub),
+                },
+                select: {
+                    achievement_id: true,
+                },
+            }),
+            prisma.achievement.findMany(),
+        ]);
+
+        // Identify which achievements the user has unlocked.
+        const unlockedIds = new Set(unlockedRows.map((row) => row.achievement_id.toString()));
+
+        // Include both unlocked and locked achievements in the response.
+        const achievements = definitions.map((achievement) => ({
+            id: achievement.id.toString(),
+            name: achievement.name,
+            description: achievement.description,
+            icon: achievement.icon,
+            criteriaType: achievement.criteria_type,
+            criteriaValue: achievement.criteria_value,
+            unlocked: unlockedIds.has(achievement.id.toString()),
+        }));
+
+        res.json({
+            ...user,
+            achievements,
+        });
+    } catch (error) {
         console.error("No user found", error);
-        res.status(500).json({error: "No user found"})
+        res.status(500).json({ error: "No user found" });
     }
 })

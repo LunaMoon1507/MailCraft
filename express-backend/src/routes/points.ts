@@ -1,6 +1,7 @@
 import { Router, type Request, type Response } from 'express';
 import { prisma } from '../prisma.js';
 import { getLoggedInUser } from './auth.js';
+import {evaluateAndUnlockAchievements, xpToEmailCount,} from './achievements.js';
 
 export const pointsRouter = Router();
 
@@ -98,8 +99,7 @@ pointsRouter.post('/action', async (req: Request, res: Response) => {
                 select: { amount: true, action: true },
             });
             const todayCount = todaysActions.reduce((sum, row) => {
-                const perAction = POINTS_PER_ACTION[row.action.replace('EMAIL_', '')] ?? 1;
-                return sum + Math.round(row.amount / perAction);
+                return sum + xpToEmailCount(row.amount, row.action);
             }, 0);
 
             let newBestCount = stats.best_day_count;
@@ -136,7 +136,9 @@ pointsRouter.post('/action', async (req: Request, res: Response) => {
                 },
                 select: { user_id: true, xp: true, level: true, highest_level: true, best_day_count: true, best_day_date: true, current_streak: true, longest_streak: true },
             });
-            return updatedUser;
+            const unlockedAchievements = await evaluateAndUnlockAchievements(tx, bigIntUserId);
+            return { ...updatedUser, unlockedAchievements };
+            
         });
         return res.status(200).json({
             success: true,
@@ -149,6 +151,7 @@ pointsRouter.post('/action', async (req: Request, res: Response) => {
             currentStreak: result.current_streak,
             longestStreak: result.longest_streak,
             updatedStreak: updateStreak,
+            unlockedAchievements: result.unlockedAchievements,
         });
     } 
     catch (error: any) {
