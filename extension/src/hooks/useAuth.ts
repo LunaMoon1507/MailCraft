@@ -1,9 +1,12 @@
+// AI attribution: GPT-5.6 Luna was used to generate the boilerplate React hook code
+
 import { useEffect, useState } from 'react';
-import { authToken } from '@/lib/auth';
+import { authToken, isAdminStorage } from '@/lib/auth';
 
 export function useAuth() {
     const [token, setToken] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
+    const [isAdmin, setIsAdmin] = useState(false)
 
     useEffect(() => {
         let active = true;
@@ -16,10 +19,20 @@ export function useAuth() {
             }
         })
 
-        // get token value initially
-        authToken.getValue().then((value) => {
+        const unwatchAdmin = isAdminStorage.watch((newValue) => {
             if (active) {
-                setToken(value ?? null);
+                setIsAdmin(newValue ?? false);
+            }
+        })
+
+        // get token + admin value initially
+        Promise.all([
+            authToken.getValue(),
+            isAdminStorage.getValue()
+        ]).then(([tokenValue, adminValue]) => {
+            if (active) {
+                setToken(tokenValue ?? null);
+                setIsAdmin(adminValue ?? false);
                 setLoading(false);
             }
         });
@@ -27,10 +40,11 @@ export function useAuth() {
         return () => {
             active = false;
             unwatch();
+            unwatchAdmin();
         };
     }, []);
 
     return {
-        token, isAuthenticated: !!token, loading
+        token, isAuthenticated: !!token, loading, isAdmin
     };
 }

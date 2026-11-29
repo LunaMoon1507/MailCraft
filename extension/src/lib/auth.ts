@@ -11,9 +11,15 @@ export const refreshTokenItem = storage.defineItem<string | null>(
   {fallback: null}
 );
 
-async function saveTokens(data: { token: string, refreshToken?: string }) {
+export const isAdminStorage = storage.defineItem<boolean>(
+  "local:isAdmin",
+  {fallback: false}
+)
+
+async function saveTokens(data: { token: string, refreshToken?: string, admin: boolean }) {
   await refreshTokenItem.setValue(data.refreshToken ?? null);
   await authToken.setValue(data.token);
+  await isAdminStorage.setValue(data.admin);
 }
 
 export const API_URL: string = import.meta.env.WXT_API_URL ?? 'http://localhost:3000';
@@ -63,6 +69,7 @@ export async function register(username: string, password:string) {
 export async function logout() {
   await refreshTokenItem.removeValue();
   await authToken.removeValue();
+  await isAdminStorage.setValue(false);
 }
 
 // Returns true if the access token expires within `marginSeconds` (or can't be read).
