@@ -1,13 +1,27 @@
 import { Router, type Request, type Response } from "express";
 import { prisma } from "../prisma.js";
+import { getLoggedInUser } from "./auth.js";
 import { processDailySettlement } from "./snapshots.js";
 
 export const users = Router();
 
 users.get("/", async (_req: Request, res: Response) => {
+    const token = getLoggedInUser(_req)
+    if (!token) {
+        res.status(401).json({ error: "Not logged in or session expired" });
+        return;
+    }
+
     try {
-        const usersList = await prisma.users.findMany({ select: { username: true } });
-        return res.json(usersList);
+        const loggedInUser = await prisma.users.findUnique({where: {username: token.username, admin: true}});
+
+        if (loggedInUser === null) {
+            // not an admin
+            return res.status(401).json({ error: "Needs admin permission" });
+        }
+
+        const usersList = await prisma.users.findMany({ select: { username: true, equipped_avatar: true, created_at: true, userStats: true } });
+        return res.json(usersList.map((row) => ({ username: row.username, joined: row.created_at, avatar: row.equipped_avatar, level: row.userStats?.level })));
     }
     catch (error) {
         console.error("Failed to ping database", error);

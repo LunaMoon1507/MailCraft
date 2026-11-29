@@ -234,3 +234,18 @@ export async function updateAvatar(newAvatar: number) {
     body: JSON.stringify({newAvatar: newAvatar})
   })
 }
+
+export interface User {
+  username: string;
+  joined: string;
+  avatar: number;
+  level: number;
+}
+
+export async function getAllUsers() {
+  const res = await makeAuthRequest(`${API_URL}/api/users`, {
+    method: 'GET',
+  })
+
+  return (await res.json()) as User[];
+}

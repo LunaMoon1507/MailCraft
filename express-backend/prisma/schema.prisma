@@ -9,12 +9,12 @@ datasource db {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model achievement {
-  id             BigInt @id @default(autoincrement())
-  name           String @unique
-  description    String
-  icon           String
-  criteria_type  String
-  criteria_value String
+  id               BigInt            @id @default(autoincrement())
+  name             String            @unique
+  description      String
+  icon             String
+  criteria_type    String
+  criteria_value   String
   userAchievements UserAchievement[]
 }
 
@@ -34,18 +34,19 @@ model userStats {
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 model users {
-  id              BigInt         @id @default(autoincrement())
-  created_at      DateTime       @default(now()) @db.Timestamp(6)
-  email           String?        @unique
-  username        String         @unique
-  password_hash   String
-  timezone        String
-  equipped_avatar Int            @default(1) @db.SmallInt
-  friendOf        Friendship[]   @relation("Friendship_friend")
-  friendships     Friendship[]   @relation("Friendship_user")
-  pointHistory    PointHistory[]
+  id               BigInt            @id @default(autoincrement())
+  created_at       DateTime          @default(now()) @db.Timestamp(6)
+  email            String?           @unique
+  username         String            @unique
+  password_hash    String
+  timezone         String
+  equipped_avatar  Int               @default(0) @db.SmallInt
+  admin            Boolean           @default(false)
+  friendOf         Friendship[]      @relation("Friendship_friend")
+  friendships      Friendship[]      @relation("Friendship_user")
+  pointHistory     PointHistory[]
   userAchievements UserAchievement[]
-  userStats       userStats?
+  userStats        userStats?
 }
 
 model PointHistory {
@@ -71,14 +72,12 @@ model Friendship {
   @@index([friend_id])
 }
 
-
 model UserAchievement {
   user_id        BigInt
   achievement_id BigInt
-  unlocked_at    DateTime @default(now()) @db.Timestamp(6)
-
-  user        users       @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  achievement achievement @relation(fields: [achievement_id], references: [id], onDelete: Cascade)
+  unlocked_at    DateTime    @default(now()) @db.Timestamp(6)
+  achievement    achievement @relation(fields: [achievement_id], references: [id], onDelete: Cascade)
+  user           users       @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
   @@id([user_id, achievement_id])
   @@index([achievement_id])

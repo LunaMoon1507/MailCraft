@@ -6,6 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { avatarFor } from '@/lib/avatar';
 import {
   type Friend,
+  type User,
   type FriendSearchResult,
   type LeaderboardEntry,
   addFriend,
@@ -13,17 +14,20 @@ import {
   getLeaderboard,
   removeFriend,
   searchUser,
+  getAllUsers
 } from '@/lib/api';
 
 // Friends tab (PBI #10 / SCRUM-41): search by exact username, add with +,
 // and see/remove current friends. Adding is instant and mutual.
 export default function Friends() {
-  const { token, isAuthenticated } = useAuth();
+  const { token, isAuthenticated, isAdmin } = useAuth();
   const [query, setQuery] = useState('');
   const [result, setResult] = useState<FriendSearchResult | null>(null);
   const [searchError, setSearchError] = useState('');
   const [friends, setFriends] = useState<Friend[]>([]);
+  const [allUsers, setAllUsers] = useState<User[]>([]);
   const [listError, setListError] = useState('');
+  const [userListError, setUserListError] = useState('');
   const [busy, setBusy] = useState(false);
   const [searching, setSearching] = useState(false);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
@@ -36,6 +40,15 @@ export default function Friends() {
       setListError('');
     } catch (error) {
       setListError(error instanceof Error ? error.message : 'Could not load your friends list.');
+    }
+  }
+
+  async function loadAllUsers() {
+    try {
+      setAllUsers(await getAllUsers());
+    }
+    catch (error) {
+      setUserListError(error instanceof Error ? error.message : "Couldn't load user list");
     }
   }
 
@@ -65,7 +78,10 @@ export default function Friends() {
       setListError('');
       setLeaderboardError('');
     }
-  }, [token, isAuthenticated]);
+    if (isAdmin) {
+      void loadAllUsers();
+    }
+  }, [token, isAuthenticated, isAdmin]);
 
   useEffect(() => {
     if (!isAuthenticated) { return; }
@@ -236,6 +252,22 @@ export default function Friends() {
           </ul>
         )}
       </Card>
+
+      {isAdmin && <Card variant="primary" heading={`View All MailCraft Users (${allUsers.length})`}>
+        {listError && <p className="mc-error">{listError}</p>}
+        {allUsers.length > 0 && (
+          <ul aria-label="Users">
+            {allUsers.map((user) => (
+              <UserRow
+                key={user.username}
+                user={user}
+                disabled={busy}
+              />
+            ))}
+          </ul>
+        )}
+      </Card>
+      }
     </>
   );
 }
@@ -290,6 +322,23 @@ function FriendRow({ friend, disabled, onRemove }: { friend: Friend; disabled: b
       >
         {confirming ? 'Sure?' : 'Remove'}
       </Button>
+    </li>
+  );
+}
+
+function UserRow({ user, disabled }: { user: User; disabled: boolean; }) {
+  const [confirming, setConfirming] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  return (
+    <li className="mc-stat items-center">
+      <Avatar username={user.username} icon={user.avatar} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <span className="mc-stat__value break-words">{user.username} - level {user.level}</span>
+        <span className="mc-label">Joined on {formatSince(user.joined)}</span>
+      </div>
     </li>
   );
 }

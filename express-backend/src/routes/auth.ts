@@ -23,7 +23,7 @@ interface JWTToken {
 type ExpiresIn = NonNullable<jwt.SignOptions["expiresIn"]>;
 
 // Issues a short-lived access token and a long-lived refresh token for a user.
-function issueTokens(user: { id: bigint, username: string }) {
+function issueTokens(user: { id: bigint, username: string, admin: boolean }) {
     const payload = {
         sub: user.id.toString(),
         username: user.username,
@@ -33,7 +33,8 @@ function issueTokens(user: { id: bigint, username: string }) {
         { expiresIn: env.jwtAccessExpiresIn as ExpiresIn });
     const refreshToken = jwt.sign({ ...payload, type: "refresh" }, env.jwtRefreshSecret,
         { expiresIn: env.jwtRefreshExpiresIn as ExpiresIn });
-    return { token, refreshToken };
+    const admin = user.admin;
+    return { token, refreshToken, admin };
 }
 
 // Returns the token's payload, or null if it is expired, tampered with or the wrong kind.
