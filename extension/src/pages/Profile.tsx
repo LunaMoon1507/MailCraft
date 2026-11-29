@@ -5,6 +5,7 @@ import AvatarSelect from '@/components/AvatarSelect';
 import Login from '@/pages/Login';
 import { useAuth } from '@/hooks/useAuth';
 import { logout } from '@/lib/auth';
+import AchievementsCard from '@/components/AchievementsCard';
 
 // The Profile tab (the side panel's default tab).
 // Signed out: sign up / log in. Signed in: level, XP and stats, then Log out.
@@ -15,6 +16,7 @@ export default function Profile() {
   return (
     <>
       {isAuthenticated ? <ProfileCard /> : <Login />}
+      {isAuthenticated && <AchievementsCard />}
       {isAuthenticated && <AvatarSelect />}
       <ConnectionsCard />
       {isAuthenticated && (

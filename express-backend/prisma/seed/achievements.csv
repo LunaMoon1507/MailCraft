@@ -1,0 +1,101 @@
+﻿id,name,description,icon,criteria_type,criteria_value
+1,First Sweep,Clean 1 emails in total.,🧹,total_cleaned,1
+2,Inbox Rookie,Clean 10 emails in total.,🧹,total_cleaned,10
+3,Clutter Cutter,Clean 25 emails in total.,🧹,total_cleaned,25
+4,Mail Tamer,Clean 50 emails in total.,🧹,total_cleaned,50
+5,Inbox Explorer,Clean 100 emails in total.,🧹,total_cleaned,100
+6,Cleanup Pro,Clean 250 emails in total.,🧹,total_cleaned,250
+7,Clutter Crusher,Clean 500 emails in total.,🧹,total_cleaned,500
+8,Inbox Master,Clean 1000 emails in total.,🧹,total_cleaned,1000
+9,Mail Legend,Clean 2500 emails in total.,🧹,total_cleaned,2500
+10,Zero Inbox Titan,Clean 5000 emails in total.,🧹,total_cleaned,5000
+11,Archive Apprentice,Archive 10 emails.,📦,archive_count,10
+12,Archive Adept,Archive 25 emails.,📦,archive_count,25
+13,Archive Enthusiast,Archive 50 emails.,📦,archive_count,50
+14,Archive Expert,Archive 100 emails.,📦,archive_count,100
+15,Archive Specialist,Archive 250 emails.,📦,archive_count,250
+16,Archive Champion,Archive 500 emails.,📦,archive_count,500
+17,Archive Master,Archive 1000 emails.,📦,archive_count,1000
+18,Archive Hero,Archive 2500 emails.,📦,archive_count,2500
+19,Archive Legend,Archive 5000 emails.,📦,archive_count,5000
+20,Archive Grandmaster,Archive 10000 emails.,📦,archive_count,10000
+21,Trash Trainee,Move 10 emails to Trash.,🗑️,delete_count,10
+22,Trash Tactician,Move 25 emails to Trash.,🗑️,delete_count,25
+23,Delete Devotee,Move 50 emails to Trash.,🗑️,delete_count,50
+24,Trash Expert,Move 100 emails to Trash.,🗑️,delete_count,100
+25,Clutter Eliminator,Move 250 emails to Trash.,🗑️,delete_count,250
+26,Delete Champion,Move 500 emails to Trash.,🗑️,delete_count,500
+27,Trash Master,Move 1000 emails to Trash.,🗑️,delete_count,1000
+28,Cleanup Commander,Move 2500 emails to Trash.,🗑️,delete_count,2500
+29,Trash Legend,Move 5000 emails to Trash.,🗑️,delete_count,5000
+30,Deletion Grandmaster,Move 10000 emails to Trash.,🗑️,delete_count,10000
+31,Label Learner,Label 10 emails.,🏷️,label_count,10
+32,Tag Tinkerer,Label 25 emails.,🏷️,label_count,25
+33,Label Collector,Label 50 emails.,🏷️,label_count,50
+34,Organization Fan,Label 100 emails.,🏷️,label_count,100
+35,Label Expert,Label 250 emails.,🏷️,label_count,250
+36,Tag Champion,Label 500 emails.,🏷️,label_count,500
+37,Organization Master,Label 1000 emails.,🏷️,label_count,1000
+38,Label Hero,Label 1500 emails.,🏷️,label_count,1500
+39,Tag Legend,Label 2500 emails.,🏷️,label_count,2500
+40,Organization Grandmaster,Label 5000 emails.,🏷️,label_count,5000
+41,Getting Consistent,Maintain a 3-day cleanup streak.,🔥,current_streak,3
+42,Five-Day Flow,Maintain a 5-day cleanup streak.,🔥,current_streak,5
+43,Week Warrior,Maintain a 7-day cleanup streak.,🔥,current_streak,7
+44,Tenacious Ten,Maintain a 10-day cleanup streak.,🔥,current_streak,10
+45,Fortnight Focus,Maintain a 14-day cleanup streak.,🔥,current_streak,14
+46,Three-Week Streak,Maintain a 21-day cleanup streak.,🔥,current_streak,21
+47,Monthly Master,Maintain a 30-day cleanup streak.,🔥,current_streak,30
+48,Two-Month Habit,Maintain a 60-day cleanup streak.,🔥,current_streak,60
+49,Century Streak,Maintain a 100-day cleanup streak.,🔥,current_streak,100
+50,Year-Round Hero,Maintain a 365-day cleanup streak.,🔥,current_streak,365
+51,Daily Starter,Clean 10 emails in a single day.,⚡,best_day_count,10
+52,Busy Bee,Clean 20 emails in a single day.,⚡,best_day_count,20
+53,Power Cleaner,Clean 30 emails in a single day.,⚡,best_day_count,30
+54,Daily Dynamo,Clean 50 emails in a single day.,⚡,best_day_count,50
+55,Daily Cleanup Sprinter,Clean 75 emails in a single day.,⚡,best_day_count,75
+56,Century Day,Clean 100 emails in a single day.,⚡,best_day_count,100
+57,Inbox Marathoner,Clean 150 emails in a single day.,⚡,best_day_count,150
+58,Cleanup Machine,Clean 200 emails in a single day.,⚡,best_day_count,200
+59,Daily Legend,Clean 300 emails in a single day.,⚡,best_day_count,300
+60,Inbox Speed Demon,Clean 500 emails in a single day.,⚡,best_day_count,500
+61,Bulk Mail Spotter,Clear 5 emails identified as coming from bulk senders.,📨,bulk_sender_cleaned,5
+62,Newsletter Nibbler,Clear 10 emails identified as coming from bulk senders.,📨,bulk_sender_cleaned,10
+63,Promo Patrol,Clear 25 emails identified as coming from bulk senders.,📨,bulk_sender_cleaned,25
+64,Bulk Mail Buster,Clear 50 emails identified as coming from bulk senders.,📨,bulk_sender_cleaned,50
+65,Newsletter Ninja,Clear 100 emails identified as coming from bulk senders.,📨,bulk_sender_cleaned,100
+66,Promo Crusher,Clear 250 emails identified as coming from bulk senders.,📨,bulk_sender_cleaned,250
+67,Bulk Mail Master,Clear 500 emails identified as coming from bulk senders.,📨,bulk_sender_cleaned,500
+68,Sender Slayer,Clear 750 emails identified as coming from bulk senders.,📨,bulk_sender_cleaned,750
+69,Inbox Defender,Clear 1000 emails identified as coming from bulk senders.,📨,bulk_sender_cleaned,1000
+70,Bulk Mail Legend,Clear 2500 emails identified as coming from bulk senders.,📨,bulk_sender_cleaned,2500
+71,Quick Start,Clean 5 emails within a rolling one-hour period.,⏱️,cleaned_in_hour,5
+72,Five-Minute? No,Clean 10 emails within a rolling one-hour period.,⏱️,cleaned_in_hour,10
+73,Hourly Hustler,Clean 15 emails within a rolling one-hour period.,⏱️,cleaned_in_hour,15
+74,Rapid Recycler,Clean 20 emails within a rolling one-hour period.,⏱️,cleaned_in_hour,20
+75,Cleanup Sprinter,Clean 30 emails within a rolling one-hour period.,⏱️,cleaned_in_hour,30
+76,Speed Sweeper,Clean 40 emails within a rolling one-hour period.,⏱️,cleaned_in_hour,40
+77,Turbo Cleaner,Clean 50 emails within a rolling one-hour period.,⏱️,cleaned_in_hour,50
+78,Inbox Flash,Clean 75 emails within a rolling one-hour period.,⏱️,cleaned_in_hour,75
+79,Lightning Cleaner,Clean 100 emails within a rolling one-hour period.,⏱️,cleaned_in_hour,100
+80,Hour of Power,Clean 150 emails within a rolling one-hour period.,⏱️,cleaned_in_hour,150
+81,Quick Clicker,Clean 5 emails within a rolling ten-minute period.,🚀,cleaned_in_10_minutes,5
+82,Ten-Minute Tidy,Clean 10 emails within a rolling ten-minute period.,🚀,cleaned_in_10_minutes,10
+83,Rapid Fire,Clean 15 emails within a rolling ten-minute period.,🚀,cleaned_in_10_minutes,15
+84,Speedy Sweeper,Clean 20 emails within a rolling ten-minute period.,🚀,cleaned_in_10_minutes,20
+85,Inbox Dash,Clean 25 emails within a rolling ten-minute period.,🚀,cleaned_in_10_minutes,25
+86,Cleanup Rocket,Clean 30 emails within a rolling ten-minute period.,🚀,cleaned_in_10_minutes,30
+87,Turbo Tidy,Clean 40 emails within a rolling ten-minute period.,🚀,cleaned_in_10_minutes,40
+88,Lightning Round,Clean 50 emails within a rolling ten-minute period.,🚀,cleaned_in_10_minutes,50
+89,Flash Cleanup,Clean 75 emails within a rolling ten-minute period.,🚀,cleaned_in_10_minutes,75
+90,Ten-Minute Legend,Clean 100 emails within a rolling ten-minute period.,🚀,cleaned_in_10_minutes,100
+91,First Dates,Earn cleanup activity on 3 distinct calendar days.,📅,active_days,3
+92,Finding a Rhythm,Earn cleanup activity on 5 distinct calendar days.,📅,active_days,5
+93,Weekly Regular,Earn cleanup activity on 7 distinct calendar days.,📅,active_days,7
+94,Two-Week Regular,Earn cleanup activity on 14 distinct calendar days.,📅,active_days,14
+95,Three-Week Regular,Earn cleanup activity on 21 distinct calendar days.,📅,active_days,21
+96,Monthly Regular,Earn cleanup activity on 30 distinct calendar days.,📅,active_days,30
+97,Seasoned Cleaner,Earn cleanup activity on 60 distinct calendar days.,📅,active_days,60
+98,Quarterly Commitment,Earn cleanup activity on 90 distinct calendar days.,📅,active_days,90
+99,Half-Year Habit,Earn cleanup activity on 180 distinct calendar days.,📅,active_days,180
+100,Year of Progress,Earn cleanup activity on 365 distinct calendar days.,📅,active_days,365
