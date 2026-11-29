@@ -1,3 +1,5 @@
+#### AI Attribution: this theming Markdown file was assisted by Claude Opus 5.5 for summarizing CSS styling conventions, and to keep this file up to date during development.
+
 # MailCraft theme: "Minecraft" pixel style
 
 Every screen in the side panel uses one shared, block-style theme. This page

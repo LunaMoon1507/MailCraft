@@ -1,3 +1,5 @@
+#### AI Attribution: this README file was assisted by Claude Opus 5.5 for turning our planning document into Markdown (.md), and to keep this file up to date during development.
+
 # MailCraft — Block game themed inbox cleanup
 ### Project Plan & Tech Stack
 
