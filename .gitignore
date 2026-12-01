@@ -7,3 +7,4 @@ dist/
 .output/
 generated/
 *.pem
+.DS_Store

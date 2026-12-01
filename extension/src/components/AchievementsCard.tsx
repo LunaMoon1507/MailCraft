@@ -1,7 +1,9 @@
+// AI attribution: GPT-6 was used to generate the code structure for this file, while project developer modified code implementations.
 import { useId, useState } from 'react';
 import Card from '@/components/Card';
 import Button from '@/components/Button';
 import { useProfile } from '@/hooks/useProfile';
+
 
 export default function AchievementsCard() {
   const { profile, loading } = useProfile();
