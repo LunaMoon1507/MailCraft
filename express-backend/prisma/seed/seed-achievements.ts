@@ -31,6 +31,7 @@ function parseCsvLine(line: string): string[] {
 }
 
 async function main() {
+  // AI attribution: GPT-6 was used for achievements.csv generation. Project developer added modifications.
   const csvPath = fileURLToPath(new URL("./achievements.csv", import.meta.url));
   const csv = (await readFile(csvPath, "utf8")).replace(/^\uFEFF/, "");
   const [headerLine, ...lines] = csv.trim().split(/\r?\n/);

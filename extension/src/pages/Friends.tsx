@@ -199,7 +199,8 @@ export default function Friends() {
           </div>
         )}
       </Card>
-
+      
+      {/* AI attribution: GPT-6 was used to generate the code structure for Card Leaderboard. */}
       <Card variant="primary" heading="🏆 Friends Leaderboard">
         {leaderboardError && (<p className="mc-error">{leaderboardError}</p>)}
         {leaderboardLoading && leaderboard.length === 0 && (<p>Loading leaderboard...</p>)}
